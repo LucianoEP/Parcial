@@ -4,28 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escila y Caribdis | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-escila">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 3 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>Escila y Caribdis</h1>
-<p>A un lado, Caribdis traga el mar tres veces al día y lo vomita en remolinos. Al otro, Escila, monstruo de seis cabezas, espera en su cueva. Circe te aconsejó pasar cerca de Escila: perderás a seis hombres, pero salvarás la nave.</p>
-<h2>Una decisión cruel</h2>
-<p>Piensas en tus compañeros. ¿Sacrificarás a seis para salvar a todos los demás, o arriesgarás la nave entera?</p>
-<ul class="opciones">
-<li><a href="itaca.html">Pasar junto a Escila, aceptando la pérdida.</a></li>
-<li><a href="naufragio.html">Acercarte a Caribdis para no perder a nadie.</a></li>
-</ul><p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <svg class="emblema" viewBox="0 0 200 200" role="img" aria-label="Emblema: el remolino de Caribdis y las cabezas de serpiente de Escila">
+  <circle cx="100" cy="100" r="97" fill="#c8643b"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b1511" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="100" cy="100" r="80" fill="#1b1511"/>
+  
+  <path d="M 118 104 m -6 0 a 6 6 0 1 1 12 0 a 14 14 0 1 1 -26 0 a 22 22 0 1 1 42 0 a 30 30 0 1 1 -58 0 a 37 37 0 1 1 72 0" fill="none" stroke="#e9c9a3" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke="#c8643b" stroke-width="6" stroke-linecap="round">
+    <path d="M 40 150 Q 48 112 62 98 Q 70 90 62 82"/>
+    <path d="M 52 152 Q 64 122 80 112 Q 90 106 86 96"/>
+    <path d="M 36 132 Q 40 100 50 82 Q 54 72 46 66"/>
+  </g>
+  <g fill="#c8643b"><circle cx="61" cy="80" r="7"/><circle cx="86" cy="94" r="7"/><circle cx="45" cy="64" r="7"/></g>
+  <g fill="#1b1511"><circle cx="63" cy="78" r="1.8"/><circle cx="88" cy="92" r="1.8"/><circle cx="47" cy="62" r="1.8"/></g>
+</svg>
+    <p class="canto">Canto XII &middot; El estrecho</p>
+    <h1>Escila y Caribdis</h1>
+  </header>
+  <p class="capitular">A un lado, Caribdis traga el mar tres veces al día y lo vomita en remolinos. Al otro, Escila, monstruo de seis cabezas, espera en su cueva. Circe te aconsejó pasar cerca de Escila: perderás a seis hombres, pero salvarás la nave.</p>
+  <h2>Una decisión cruel</h2>
+  <p>Piensas en tus compañeros. ¿Sacrificarás a seis para salvar a todos los demás, o arriesgarás la nave entera?</p>
+  <nav class="decision" aria-labelledby="decision-escila">
+    <h2 id="decision-escila">Elegí tu rumbo</h2>
+    <ul class="opciones">
+    <li><a href="itaca.html"><span class="op-texto">Pasar junto a Escila, aceptando la pérdida.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="naufragio.html"><span class="op-texto">Acercarte a Caribdis para no perder a nadie.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </nav>
+  <p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

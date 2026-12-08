@@ -1,63 +1,527 @@
-/* Tipografías: Cinzel (títulos h1/h2) y Lora (párrafos y enlaces) -- importadas por <link> en cada HTML */
-:root{
-  --mar:#0e2a3a;
-  --espuma:#eef3f0;
-  --bronce:#c58b3a;
-  --coral:#f0a96a;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--mar);
-  color:var(--espuma);
-  font-family:'Lora',Georgia,serif;
-}
-main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 3rem}
-h1{
-  font-family:'Cinzel',serif;
-  font-size:2.6rem;
-  line-height:1.15;
-  letter-spacing:.02em;
-  color:var(--bronce);
-  margin:0 0 1rem;
-}
-h2{
-  font-family:'Cinzel',serif;
-  font-size:1.5rem;
-  color:var(--coral);
-  margin:2rem 0 .75rem;
-}
-p{
-  font-family:'Lora',serif;
-  font-size:1.15rem;
-  line-height:1.75;
-  color:var(--espuma);
-  margin:0 0 1.1rem;
-}
-a{
-  font-family:'Lora',serif;
-  font-size:1.1rem;
-  color:var(--coral);
-  text-underline-offset:.2em;
-}
-a:hover,a:focus{color:#fff;background:rgba(197,139,58,.25)}
-a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-figure{margin:1.5rem 0}
-img{max-width:100%;height:auto;display:block;border-radius:4px}
-figcaption{font-size:.9rem;opacity:.8;margin-top:.4rem}
-.video{position:relative;aspect-ratio:16/9;margin:1.5rem 0}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.opciones{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:.75rem}
-.opciones li{border-left:3px solid var(--bronce);padding-left:1rem}
-.volver{margin-top:2.5rem;padding-top:1rem;border-top:1px solid rgba(238,243,240,.2)}
-footer{max-width:46rem;margin:0 auto;padding:1rem 1.25rem 2rem;font-size:.95rem;opacity:.85}
-footer p{font-size:.95rem;margin:0}
-@media (max-width:600px){h1{font-size:2rem}}
+/* ==========================================================
+   El regreso de Ulises — hoja de estilos externa
+   Tipografías de Google: Cinzel (h1, h2) y Lora (p, a),
+   importadas con <link> en cada HTML.
+   ========================================================== */
 
-/* Reproductor de música ambiental fijo en todas las páginas */
-body{padding-bottom:9rem}
-.musica{position:fixed;right:.75rem;bottom:.75rem;width:240px;background:rgba(7,24,35,.92);border:1px solid var(--bronce);border-radius:6px;padding:.4rem;z-index:10}
-.musica p{font-size:.8rem;line-height:1.3;margin:0 0 .3rem;opacity:.85}
-.musica iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.foto-palacio{max-height:75vh;width:auto;margin:0 auto}
+:root {
+  --noche: #071722;
+  --mar: #0e2a3a;
+  --mar-claro: #153b4e;
+  --espuma: #eef3f0;
+  --bronce: #c58b3a;
+  --oro: #e3b462;
+  --coral: #f0a96a;
+  --terracota: #c8643b;
+  --tinta: #1b1511;
+  --linea: rgba(197, 139, 58, 0.45);
+  /* Greca (meandro griego) y olas, dibujadas en SVG */
+  --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 22H24M22 22V2H6V16H16V8H11' fill='none' stroke='%23c58b3a' stroke-width='2.2'/%3E%3C/svg%3E");
+  --olas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 30 Q15 22 30 30 T60 30 T90 30 T120 30' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--espuma);
+  font-family: 'Lora', Georgia, serif;
+  background-color: var(--noche);
+  background-image:
+    var(--olas),
+    radial-gradient(ellipse at 50% -10%, rgba(52, 116, 140, 0.55) 0%, transparent 60%),
+    linear-gradient(180deg, var(--mar) 0%, var(--noche) 100%);
+  background-attachment: fixed;
+  padding-bottom: 12rem;     /* lugar para el reproductor de música */
+}
+
+/* Fondos especiales de los dos finales */
+body.p-itaca {
+  background-image:
+    var(--olas),
+    radial-gradient(ellipse at 50% -5%, rgba(227, 180, 98, 0.45) 0%, transparent 58%),
+    linear-gradient(180deg, #1d3340 0%, var(--noche) 100%);
+}
+body.p-naufragio {
+  background-image:
+    var(--olas),
+    radial-gradient(ellipse at 50% 110%, rgba(20, 70, 90, 0.6) 0%, transparent 60%),
+    linear-gradient(180deg, #08202c 0%, #03090d 100%);
+}
+
+/* ---------- Tipografía (Cinzel en h1 y h2, Lora en p y a) ---------- */
+h1 {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
+  color: var(--oro);
+  text-shadow: 0 2px 18px rgba(227, 180, 98, 0.25);
+  margin: 0;
+}
+
+h2 {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  color: var(--coral);
+  margin: 2.4rem 0 0.8rem;
+}
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.55em;
+  border: 2px solid var(--bronce);
+  transform: rotate(45deg) translateY(-0.12em);
+}
+
+p {
+  font-family: 'Lora', serif;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--espuma);
+  margin: 0 0 1.1rem;
+}
+
+a {
+  font-family: 'Lora', serif;
+  color: var(--coral);
+  text-underline-offset: 0.2em;
+}
+a:hover { color: #fff; }
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+em { color: #f6e7cf; }
+
+/* ---------- Barra superior con la ruta del viaje ---------- */
+.barra {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+.barra::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: -6px;
+  height: 12px;
+  background: var(--greca) repeat-x center / 12px 12px;
+  opacity: 0.7;
+}
+.marca {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--oro);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.marca:hover { color: #fff; }
+
+.ruta ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+.ruta li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(238, 243, 240, 0.55);
+}
+.ruta li + li::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: var(--linea);
+  margin-right: 0.15rem;
+}
+.ruta .punto {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--bronce);
+  flex: none;
+}
+.ruta li.hecha { color: rgba(238, 243, 240, 0.8); }
+.ruta li.hecha .punto { background: var(--bronce); }
+.ruta li.actual { color: var(--oro); font-weight: 600; }
+.ruta li.actual .punto {
+  background: var(--oro);
+  border-color: var(--oro);
+  box-shadow: 0 0 0 4px rgba(227, 180, 98, 0.22);
+}
+
+/* ---------- Contenido ---------- */
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 2rem;
+}
+
+.escena-cabecera {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.escena-cabecera::after {
+  content: "";
+  display: block;
+  width: 8rem;
+  height: 12px;
+  margin: 1.2rem auto 0;
+  background: var(--greca) repeat-x center / 12px 12px;
+  opacity: 0.8;
+}
+.emblema {
+  display: block;
+  width: 9.5rem;
+  height: 9.5rem;
+  margin: 0 auto 1.1rem;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+.canto {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin: 0 0 0.5rem;
+}
+
+/* Letra capitular, como en un libro antiguo */
+.capitular::first-letter {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--oro);
+}
+
+/* ---------- Portada del inicio ---------- */
+.portada {
+  position: relative;
+  margin: 0 -1.25rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.portada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 23, 34, 0) 25%, rgba(7, 23, 34, 0.55) 55%, rgba(7, 23, 34, 0.95) 100%);
+  pointer-events: none;
+}
+.portada-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 1.6rem 1.8rem;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.portada-texto h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); }
+.bajada { margin: 0.4rem 0 0; font-size: 1.1rem; color: #f6e7cf; }
+.pie-foto {
+  font-size: 0.85rem;
+  color: rgba(238, 243, 240, 0.65);
+  margin: 0.6rem 0 1.8rem;
+  text-align: right;
+}
+.instrucciones {
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 0.8rem 1.1rem;
+  border: 1px dashed var(--linea);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.instrucciones span { color: var(--oro); }
+
+/* ---------- Imágenes y video ---------- */
+img { max-width: 100%; height: auto; display: block; }
+
+.marco {
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  padding: 10px;
+  background: linear-gradient(145deg, #3a2a17, #1b130b);
+  border: 1px solid var(--bronce);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+.marco img {
+  width: 100%;
+  border-radius: 6px;
+  max-height: 72vh;
+  object-fit: cover;
+}
+figcaption {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: center;
+  color: rgba(238, 243, 240, 0.8);
+  margin-top: 0.6rem;
+}
+.video { margin: 2rem 0; }
+.video-marco {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bronce);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  background: #000;
+}
+.video-marco iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Decisiones ---------- */
+.decision {
+  margin: 2.6rem 0 1.5rem;
+  padding: 1.4rem 1.4rem 1.6rem;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(21, 59, 78, 0.55), rgba(7, 23, 34, 0.55));
+  position: relative;
+}
+.decision::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  top: -6px;
+  height: 12px;
+  background: var(--greca) repeat-x center / 12px 12px;
+}
+.decision h2 { margin-top: 0.4rem; text-align: center; }
+.decision h2::before { display: none; }
+
+.opciones {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.opciones a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--espuma);
+  text-decoration: none;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  background: rgba(7, 23, 34, 0.55);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.opciones a:hover,
+.opciones a:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--oro);
+  background: rgba(21, 59, 78, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  color: #fff;
+}
+.op-flecha {
+  flex: none;
+  font-size: 1.4rem;
+  color: var(--oro);
+  transition: transform 0.18s ease;
+}
+.opciones a:hover .op-flecha,
+.opciones a:focus-visible .op-flecha { transform: translateX(4px); }
+
+/* ---------- Volver / reiniciar ---------- */
+.volver {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2.2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(238, 243, 240, 0.15);
+  text-align: center;
+}
+.volver a {
+  display: inline-block;
+  font-size: 1rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--coral);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.volver a:hover { background: rgba(197, 139, 58, 0.2); color: #fff; }
+
+/* ---------- Sello de final ---------- */
+.sello {
+  margin: 2.4rem auto 0.5rem;
+  max-width: 24rem;
+  padding: 1.2rem 1rem 1.3rem;
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 14px;
+  border: 1px solid var(--oro);
+  color: var(--oro);
+  background: radial-gradient(circle at 50% 0%, rgba(227, 180, 98, 0.22), rgba(7, 23, 34, 0.6));
+}
+.sello span {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 0.3rem;
+}
+.p-naufragio .sello {
+  color: #9cc5d4;
+  border-color: #4f8496;
+  background: radial-gradient(circle at 50% 100%, rgba(79, 132, 150, 0.3), rgba(3, 9, 13, 0.7));
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.6rem 1.25rem 1.5rem;
+  position: relative;
+  text-align: center;
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  top: 0;
+  height: 12px;
+  background: var(--greca) repeat-x center / 12px 12px;
+  opacity: 0.6;
+}
+.pie p { font-size: 0.95rem; line-height: 1.6; margin: 0.6rem 0 0; color: rgba(238, 243, 240, 0.85); }
+.pie a { font-size: 0.95rem; }
+.pie .creditos { font-size: 0.82rem; color: rgba(238, 243, 240, 0.6); }
+
+/* ---------- Reproductor de música fijo (se puede plegar) ---------- */
+.musica {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 260px;
+  z-index: 10;
+  background: rgba(7, 23, 34, 0.95);
+  border: 1px solid var(--bronce);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.musica-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--oro);
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  text-align: left;
+}
+.musica-flecha { margin-left: auto; transition: transform 0.2s ease; }
+.musica-cuerpo { padding: 0 0.5rem 0.5rem; }
+.musica-cuerpo p { font-size: 0.8rem; line-height: 1.35; margin: 0 0 0.4rem; opacity: 0.85; }
+.musica iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
+/* Plegado: el video sigue cargado (y sonando), pero oculto a la vista */
+.musica.plegada .musica-cuerpo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+.musica.plegada .musica-flecha { transform: rotate(180deg); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  body { padding-bottom: 5rem; }
+  .barra { justify-content: center; text-align: center; }
+  .ruta ol { gap: 0.2rem; }
+  .ruta li + li::before { width: 0.9rem; }
+  .ruta li:not(.actual) .nombre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  main { padding-top: 1.6rem; }
+  .portada { margin: 0; border-radius: 12px; }
+  .portada::after { display: none; }
+  .portada-texto { position: static; padding: 1.1rem 1.1rem 1.2rem; background: rgba(7, 23, 34, 0.9); }
+  .pie-foto { text-align: left; }
+  .emblema { width: 7.5rem; height: 7.5rem; }
+  p { font-size: 1.08rem; line-height: 1.75; }
+  .decision { padding: 1.2rem 0.9rem 1.2rem; }
+  .musica { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .opciones a, .op-flecha, .volver a, .musica-flecha { transition: none; }
+}

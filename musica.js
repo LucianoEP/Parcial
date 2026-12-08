@@ -1,6 +1,27 @@
 /* Música continua: guarda posición y estado en sessionStorage y la retoma en cada página */
 (function(){
-  var K_T='odisea_t', K_P='odisea_play', player;
+  var K_T='odisea_t', K_P='odisea_play', K_PANEL='odisea_panel', player;
+
+  /* Panel plegable: el video queda cargado aunque se pliegue, así la música no se corta */
+  var panel=document.getElementById('panel-musica');
+  var boton=panel ? panel.querySelector('.musica-toggle') : null;
+  function plegar(si){
+    if(!panel) return;
+    panel.classList.toggle('plegada', si);
+    if(boton){ boton.setAttribute('aria-expanded', si ? 'false' : 'true'); }
+  }
+  if(panel && boton){
+    var guardado=null;
+    try{ guardado=sessionStorage.getItem(K_PANEL); }catch(e){}
+    var angosto=window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    plegar(guardado==='plegado' || (guardado===null && angosto));
+    boton.addEventListener('click',function(){
+      var si=!panel.classList.contains('plegada');
+      plegar(si);
+      try{ sessionStorage.setItem(K_PANEL, si ? 'plegado' : 'abierto'); }catch(e){}
+    });
+  }
+
   var tag=document.createElement('script');
   tag.src='https://www.youtube.com/iframe_api';
   document.head.appendChild(tag);

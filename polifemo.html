@@ -4,29 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La cueva del cíclope | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-polifemo">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 2 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>La cueva del cíclope</h1>
-<p>La cueva está llena de quesos y corderos. Cuando el dueño regresa, descubres que es Polifemo, un gigante de un solo ojo, y que ha sellado la entrada con una roca enorme. Ya devoró a dos de tus hombres.</p>
-<h2>Nadie</h2>
-<p>Lo emborrachas con vino puro y le dices que tu nombre es &laquo;Nadie&raquo;. Cuando duerme, clavas una estaca ardiente en su ojo. Sus gritos atraen a otros cíclopes, pero él solo repite que &laquo;Nadie&raquo; lo atacó. Escapas bajo el vientre de los carneros, aunque tu orgullo te traiciona y le gritas tu verdadero nombre. Poseidón, su padre, ya te ha condenado.</p>
-<h2>El mar se agita</h2>
-<ul class="opciones">
-<li><a href="sirenas.html">Navegar hacia una isla de donde llega un canto dulce y lejano.</a></li>
-<li><a href="escila.html">Entrar en un estrecho angosto entre dos acantilados.</a></li>
-</ul><p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <svg class="emblema" viewBox="0 0 200 200" role="img" aria-label="Emblema: el único ojo del cíclope y la palabra griega Outis, «Nadie»">
+  <circle cx="100" cy="100" r="97" fill="#c8643b"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b1511" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="100" cy="100" r="80" fill="#1b1511"/>
+  
+  <path d="M 44 96 Q 100 46 156 96 Q 100 146 44 96 Z" fill="#e9c9a3" stroke="#c8643b" stroke-width="4"/>
+  <circle cx="100" cy="96" r="25" fill="#c8643b"/>
+  <circle cx="100" cy="96" r="11" fill="#1b1511"/>
+  <circle cx="94" cy="90" r="4" fill="#e9c9a3"/>
+  <g stroke="#c8643b" stroke-width="4" stroke-linecap="round"><line x1="62" y1="74" x2="54" y2="62"/><line x1="80" y1="64" x2="76" y2="50"/><line x1="100" y1="61" x2="100" y2="46"/><line x1="120" y1="64" x2="124" y2="50"/><line x1="138" y1="74" x2="146" y2="62"/></g>
+  <text x="100" y="150" text-anchor="middle" font-family="Cinzel, serif" font-size="20" letter-spacing="4" fill="#e9c9a3">ΟΥΤΙΣ</text>
+</svg>
+    <p class="canto">Canto IX &middot; La isla de los cíclopes</p>
+    <h1>La cueva del cíclope</h1>
+  </header>
+  <p class="capitular">La cueva está llena de quesos y corderos. Cuando el dueño regresa, descubres que es Polifemo, un gigante de un solo ojo, y que ha sellado la entrada con una roca enorme. Ya devoró a dos de tus hombres.</p>
+  <h2>Nadie</h2>
+  <p>Lo emborrachas con vino puro y le dices que tu nombre es &laquo;Nadie&raquo;. Cuando duerme, clavas una estaca ardiente en su ojo. Sus gritos atraen a otros cíclopes, pero él solo repite que &laquo;Nadie&raquo; lo atacó. Escapas bajo el vientre de los carneros, aunque tu orgullo te traiciona y le gritas tu verdadero nombre. Poseidón, su padre, ya te ha condenado.</p>
+  <nav class="decision" aria-labelledby="decision-polifemo">
+    <h2 id="decision-polifemo">El mar se agita</h2>
+    <ul class="opciones">
+    <li><a href="sirenas.html"><span class="op-texto">Navegar hacia una isla de donde llega un canto dulce y lejano.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="escila.html"><span class="op-texto">Entrar en un estrecho angosto entre dos acantilados.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </nav>
+  <p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

@@ -4,33 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El palacio de Circe | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-circe">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 2 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>El palacio de Circe</h1>
-<figure>
-<img class="foto-palacio" src="palacio.jpg" alt="Sala de piedra antigua con una cúpula octogonal por la que entra un haz de luz y un gran sarcófago de piedra al fondo" width="1100" height="1470">
-<figcaption>La sala central del palacio de Circe, iluminada desde lo alto.</figcaption>
-</figure>
-<p>La hechicera Circe te recibe con un banquete. Pero ya convirtió en cerdos a varios de tus hombres. Gracias a una hierba que te dio Hermes, su magia no te afecta, y ella, sorprendida, libera a tu tripulación.</p>
-<h2>Un año y un consejo</h2>
-<p>Pasas un año en su palacio. Al partir, Circe te advierte de los peligros que vienen: unas sirenas cuyo canto atrae a la muerte y un estrecho custodiado por un monstruo de seis cabezas. Debes elegir con cuidado cuál enfrentar primero.</p>
-<ul class="opciones">
-<li><a href="sirenas.html">Poner rumbo a la isla de las sirenas.</a></li>
-<li><a href="escila.html">Buscar el estrecho de Escila y Caribdis.</a></li>
-<li><a href="polifemo.html">Desviarte hacia la costa de los rebaños gigantes.</a></li>
-</ul><p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <p class="canto">Canto X &middot; La isla de Eea</p>
+    <h1>El palacio de Circe</h1>
+  </header>
+  <figure class="marco">
+    <picture>
+      <source type="image/webp" srcset="palacio-600.webp 600w, palacio-1100.webp 1100w" sizes="(max-width: 700px) 92vw, 520px">
+      <img src="palacio.jpg" alt="Sala de piedra antigua con una cúpula octogonal por la que entra un haz de luz y un gran sarcófago de piedra al fondo" width="1100" height="1470" loading="lazy">
+    </picture>
+    <figcaption>La sala central del palacio de Circe, iluminada desde lo alto.</figcaption>
+  </figure>
+  <p class="capitular">La hechicera Circe te recibe con un banquete. Pero ya convirtió en cerdos a varios de tus hombres. Gracias a una hierba que te dio Hermes, su magia no te afecta, y ella, sorprendida, libera a tu tripulación.</p>
+  <h2>Un año y un consejo</h2>
+  <p>Pasas un año en su palacio. Al partir, Circe te advierte de los peligros que vienen: unas sirenas cuyo canto atrae a la muerte y un estrecho custodiado por un monstruo de seis cabezas. Debes elegir con cuidado cuál enfrentar primero.</p>
+  <nav class="decision" aria-labelledby="decision-circe">
+    <h2 id="decision-circe">¿Hacia dónde navegas?</h2>
+    <ul class="opciones">
+    <li><a href="sirenas.html"><span class="op-texto">Poner rumbo a la isla de las sirenas.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="escila.html"><span class="op-texto">Buscar el estrecho de Escila y Caribdis.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="polifemo.html"><span class="op-texto">Desviarte hacia la costa de los rebaños gigantes.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </nav>
+  <p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

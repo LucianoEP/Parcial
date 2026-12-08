@@ -4,32 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inicio | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-inicio">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 1 de 4">
+  <ol><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>El regreso de Ulises</h1>
-<figure>
-<img src="barco.jpg" alt="Velero de madera de dos mástiles con una vela desplegada, navegando en aguas azules frente a una costa de colinas cubiertas de bosque" width="1400" height="933">
-<figcaption>Tu nave deja atrás las murallas de Troya. Foto: David Clode, Unsplash.</figcaption>
-</figure>
-<p>Diez años de guerra han terminado y Troya arde a tus espaldas. Eres Ulises, rey de Ítaca, y tu única meta es volver a casa, con Penélope y con Telémaco. Pero los dioses no olvidan, y Poseidón vigila el mar.</p>
-<h2>Tu primera decisión</h2>
-<p>El viento te lleva hasta dos costas desconocidas. ¿Dónde amarras la nave?</p>
-<ul class="opciones">
-<li><a href="polifemo.html">Desembarcar en la isla de las cuevas, donde pastan rebaños inmensos.</a></li>
-<li><a href="circe.html">Seguir el humo que sube de un palacio de piedra en medio del bosque.</a></li>
-</ul>
+<article class="escena">
+  <header class="portada">
+    <picture>
+      <source type="image/webp" srcset="barco-800.webp 800w, barco-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 900px">
+      <img src="barco.jpg" alt="Velero de madera de dos mástiles con una vela desplegada, navegando en aguas azules frente a una costa de colinas cubiertas de bosque" width="1400" height="933" fetchpriority="high">
+    </picture>
+    <div class="portada-texto">
+      <p class="canto">Prólogo &middot; Después de Troya</p>
+      <h1>El regreso de Ulises</h1>
+      <p class="bajada">Una ficción interactiva basada en <em>La Odisea</em> de Homero</p>
+    </div>
+  </header>
+  <p class="pie-foto">Tu nave deja atrás las murallas de Troya. Foto: David Clode, Unsplash.</p>
+  <p class="capitular">Diez años de guerra han terminado y Troya arde a tus espaldas. Eres Ulises, rey de Ítaca, y tu única meta es volver a casa, con Penélope y con Telémaco. Pero los dioses no olvidan, y Poseidón vigila el mar.</p>
+  <p class="instrucciones"><span aria-hidden="true">&#10022;</span> Al final de cada escena elegí qué hacer. Hay dos finales posibles: el regreso o el olvido del mar.</p>
+  <nav class="decision" aria-labelledby="decision-inicio">
+    <h2 id="decision-inicio">Tu primera decisión</h2>
+    <ul class="opciones">
+    <li><a href="polifemo.html"><span class="op-texto">Desembarcar en la isla de las cuevas, donde pastan rebaños inmensos.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="circe.html"><span class="op-texto">Seguir el humo que sube de un palacio de piedra en medio del bosque.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </nav>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

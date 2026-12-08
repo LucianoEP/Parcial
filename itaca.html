@@ -4,26 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ítaca | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-itaca final">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 4 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>Ítaca</h1>
-<p>Llegas solo, sin nave y sin compañeros, a las costas de tu isla. Atenea te disfraza de mendigo. En tu palacio, los pretendientes consumen tus bienes y acosan a Penélope.</p>
-<h2>El arco</h2>
-<p>Penélope propone una prueba: quien tense el arco de Ulises y atraviese doce hachas con una flecha será su esposo. Nadie puede. Tú tomas el arco y disparas. Cuando te revelas, ella te hace una última prueba: mover la cama que construiste con un olivo vivo. Solo tú sabes que es imposible. Ya estás en casa.</p>
-<p><strong>Final: el regreso.</strong></p>
-<p class="volver"><a href="index.html">&#8634; Reiniciar y probar otro camino</a> &middot; <a href="naufragio.html">Ver qué pasa si cedes al canto</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <svg class="emblema" viewBox="0 0 200 200" role="img" aria-label="Emblema: el arco de Ulises y la flecha que atraviesa las hachas, entre hojas de olivo">
+  <circle cx="100" cy="100" r="97" fill="#c8643b"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b1511" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="100" cy="100" r="80" fill="#1b1511"/>
+  
+  <path d="M 66 52 Q 30 100 66 148" fill="none" stroke="#e9c9a3" stroke-width="7" stroke-linecap="round"/>
+  <line x1="66" y1="52" x2="66" y2="148" stroke="#e9c9a3" stroke-width="2"/>
+  <line x1="58" y1="100" x2="160" y2="100" stroke="#c8643b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 160 100 L 148 92 L 148 108 Z" fill="#c8643b"/>
+  <g fill="none" stroke="#e9c9a3" stroke-width="4"><circle cx="96" cy="100" r="9"/><circle cx="118" cy="100" r="9"/><circle cx="140" cy="100" r="9"/></g>
+  <g fill="#c8643b"><ellipse cx="88" cy="146" rx="12" ry="5" transform="rotate(-20 88 146)"/><ellipse cx="112" cy="146" rx="12" ry="5" transform="rotate(20 112 146)"/><ellipse cx="100" cy="60" rx="12" ry="5" transform="rotate(-10 100 60)"/><ellipse cx="124" cy="62" rx="12" ry="5" transform="rotate(14 124 62)"/></g>
+</svg>
+    <p class="canto">Cantos XIII a XXIII &middot; El regreso</p>
+    <h1>Ítaca</h1>
+  </header>
+  <p class="capitular">Pasan años de tormentas y desvíos. Llegas solo, sin nave y sin compañeros, a las costas de tu isla. Atenea te disfraza de mendigo. En tu palacio, los pretendientes consumen tus bienes y acosan a Penélope.</p>
+  <h2>El arco</h2>
+  <p>Penélope propone una prueba: quien tense el arco de Ulises y atraviese doce hachas con una flecha será su esposo. Nadie puede. Tú tomas el arco y disparas. Cuando te revelas, ella te hace una última prueba: mover la cama que construiste con un olivo vivo. Solo tú sabes que es imposible. Ya estás en casa.</p>
+  <p class="sello"><span>Final</span> El regreso</p>
+  <nav class="volver" aria-label="Volver a jugar">
+    <a href="index.html">&#8634; Reiniciar y probar otro camino</a>
+    <a href="naufragio.html">&#8617; Ver qué pasa si cedes al canto</a>
+  </nav>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

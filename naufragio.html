@@ -4,24 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naufragio | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-naufragio final">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 4 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>Naufragio</h1>
-<p>Un error, una orden, un instante de debilidad. Tu nave se hunde entre las olas y el mar, que nunca perdonó, se cierra sobre ti. Ítaca queda demasiado lejos y Penélope sigue esperando en el telar.</p>
-<p><strong>Final: el olvido del mar.</strong></p>
-<p class="volver"><a href="index.html">&#8634; Reiniciar el viaje</a> &middot; <a href="circe.html">Volver con el consejo de Circe</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <svg class="emblema" viewBox="0 0 200 200" role="img" aria-label="Emblema: un mástil quebrado que se hunde entre las olas">
+  <circle cx="100" cy="100" r="97" fill="#c8643b"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b1511" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="100" cy="100" r="80" fill="#1b1511"/>
+  
+  <path d="M 70 132 L 136 70" stroke="#e9c9a3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 112 92 L 150 94 L 126 120 Z" fill="#c8643b" stroke="#e9c9a3" stroke-width="2"/>
+  <path d="M 96 116 L 120 136 L 92 140 Z" fill="#c8643b" opacity="0.8"/>
+  <g fill="none" stroke="#c8643b" stroke-width="5" stroke-linecap="round">
+    <path d="M 36 132 Q 50 120 64 132 T 92 132 T 120 132 T 148 132 T 164 130"/>
+    <path d="M 40 150 Q 54 138 68 150 T 96 150 T 124 150 T 152 150"/>
+  </g>
+  <g fill="#e9c9a3"><circle cx="58" cy="70" r="2.5"/><circle cx="76" cy="56" r="2"/><circle cx="148" cy="60" r="2.5"/></g>
+</svg>
+    <p class="canto">Final alternativo</p>
+    <h1>Naufragio</h1>
+  </header>
+  <p class="capitular">Un error, una orden, un instante de debilidad. Tu nave se hunde entre las olas y el mar, que nunca perdonó, se cierra sobre ti. Ítaca queda demasiado lejos y Penélope sigue esperando en el telar.</p>
+  <p class="sello"><span>Final</span> El olvido del mar</p>
+  <nav class="volver" aria-label="Volver a jugar">
+    <a href="index.html">&#8634; Reiniciar el viaje</a>
+    <a href="circe.html">&#8617; Volver con el consejo de Circe</a>
+  </nav>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>

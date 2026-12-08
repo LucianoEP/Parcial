@@ -4,33 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El canto de las sirenas | El regreso de Ulises</title>
+<meta name="description" content="Ficción interactiva basada en La Odisea de Homero: elegí el camino de Ulises de regreso a Ítaca.">
+<meta name="author" content="Luciano Ezequiel Puebla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="p-sirenas">
+<header class="barra">
+  <a class="marca" href="index.html" aria-label="El regreso de Ulises, volver al inicio"><span aria-hidden="true">&#9875;</span> El regreso de Ulises</a>
+  <nav class="ruta" aria-label="Etapa del viaje: 3 de 4">
+  <ol><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">Troya</span></li><li class="hecha"><span class="punto" aria-hidden="true"></span><span class="nombre">La primera isla</span></li><li class="actual" aria-current="step"><span class="punto" aria-hidden="true"></span><span class="nombre">El peligro</span></li><li class=""><span class="punto" aria-hidden="true"></span><span class="nombre">El final</span></li></ol>
+</nav>
+</header>
 <main>
-<h1>El canto de las sirenas</h1>
-<p>Siguiendo el consejo de Circe, tapas con cera los oídos de tu tripulación. A ti, en cambio, te atas al mástil: quieres escuchar lo que nadie ha escuchado y seguir con vida.</p>
-<div class="video">
-<iframe id="video-sirenas" src="https://www.youtube.com/embed/nPqKGztNRVA?enablejsapi=1" title="Video: canto de las sirenas para Ulises, música de la Antigua Grecia" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-</div>
-<p><a href="https://www.youtube.com/watch?v=nPqKGztNRVA" target="_blank" rel="noopener">Escuchar también el canto de las sirenas (video en YouTube)</a></p>
-<p>La música crece. Las voces prometen sabiduría y recuerdos de Troya. Gritas que te desaten, pero tus hombres no te oyen y reman más fuerte. La isla queda atrás.</p>
-<h2>¿Qué hacer ahora?</h2>
-<p>Al frente se ve una costa conocida, pero también una tormenta que se forma en el horizonte.</p>
-<ul class="opciones">
-<li><a href="itaca.html">Mantener el rumbo y confiar en tu tripulación.</a></li>
-<li><a href="naufragio.html">Ordenar que te desaten para escuchar el final del canto.</a></li>
-</ul><p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+<article class="escena">
+  <header class="escena-cabecera">
+    <svg class="emblema" viewBox="0 0 200 200" role="img" aria-label="Emblema: la lira del canto de las sirenas sobre las olas">
+  <circle cx="100" cy="100" r="97" fill="#c8643b"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#1b1511" stroke-width="3" stroke-dasharray="7 5"/>
+  <circle cx="100" cy="100" r="80" fill="#1b1511"/>
+  
+  <path d="M 72 132 Q 52 92 70 58 Q 78 46 86 58 Q 92 70 86 84" fill="none" stroke="#e9c9a3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 128 132 Q 148 92 130 58 Q 122 46 114 58 Q 108 70 114 84" fill="none" stroke="#e9c9a3" stroke-width="7" stroke-linecap="round"/>
+  <line x1="70" y1="76" x2="130" y2="76" stroke="#c8643b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 66 132 L 134 132" stroke="#c8643b" stroke-width="9" stroke-linecap="round"/>
+  <g stroke="#e9c9a3" stroke-width="2"><line x1="88" y1="78" x2="88" y2="130"/><line x1="96" y1="78" x2="96" y2="130"/><line x1="104" y1="78" x2="104" y2="130"/><line x1="112" y1="78" x2="112" y2="130"/></g>
+  <g fill="none" stroke="#c8643b" stroke-width="4" stroke-linecap="round"><path d="M 46 150 Q 58 142 70 150 T 94 150 T 118 150 T 142 150 T 158 150"/></g>
+  <g fill="#e9c9a3"><circle cx="62" cy="48" r="3"/><circle cx="142" cy="44" r="2.5"/><circle cx="150" cy="62" r="2"/></g>
+</svg>
+    <p class="canto">Canto XII &middot; La isla de las sirenas</p>
+    <h1>El canto de las sirenas</h1>
+  </header>
+  <p class="capitular">Siguiendo el consejo de Circe, tapas con cera los oídos de tu tripulación. A ti, en cambio, te atas al mástil: quieres escuchar lo que nadie ha escuchado y seguir con vida.</p>
+  <figure class="video">
+    <div class="video-marco">
+      <iframe id="video-sirenas" src="https://www.youtube.com/embed/nPqKGztNRVA?enablejsapi=1" title="Video: canto de las sirenas para Ulises, música de la Antigua Grecia" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <figcaption>El canto de las sirenas. Al reproducirlo, la música de fondo se pausa. <a href="https://www.youtube.com/watch?v=nPqKGztNRVA" target="_blank" rel="noopener">Ver en YouTube</a></figcaption>
+  </figure>
+  <p>La música crece. Las voces prometen sabiduría y recuerdos de Troya. Gritas que te desaten, pero tus hombres no te oyen y reman más fuerte. La isla queda atrás.</p>
+  <h2>Una costa y una tormenta</h2>
+  <p>Al frente se ve una costa conocida, pero también una tormenta que se forma en el horizonte.</p>
+  <nav class="decision" aria-labelledby="decision-sirenas">
+    <h2 id="decision-sirenas">¿Qué hacer ahora?</h2>
+    <ul class="opciones">
+    <li><a href="itaca.html"><span class="op-texto">Mantener el rumbo y confiar en tu tripulación.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="naufragio.html"><span class="op-texto">Ordenar que te desaten para escuchar el final del canto.</span><span class="op-flecha" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </nav>
+  <p class="volver"><a href="index.html">&#8634; Volver al inicio y reiniciar el viaje</a></p>
+</article>
 </main>
-<footer>
-<p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor/a: LUCIANO EZEQUIEL PUEBLA &ndash; <a href="https://www.instagram.com/direct/t/221363782612938" target="_blank" rel="noopener">mi Instagram</a></p>
+<footer class="pie">
+  <p>Ficción interactiva basada en <em>La Odisea</em> de Homero. Autor: <strong>Luciano Ezequiel Puebla</strong> &ndash; <a href="https://github.com/LucianoEP" target="_blank" rel="noopener">GitHub (@LucianoEP)</a></p>
+  <p class="creditos">Foto del barco: David Clode (Unsplash). Foto de la sala de piedra: Luciano Ezequiel Puebla. Música y video: YouTube.</p>
 </footer>
-<aside class="musica">
-<p>Música ambiental (pulsá play y seguirá en todo el viaje)</p>
-<iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media" loading="lazy"></iframe>
+<aside class="musica" id="panel-musica" aria-label="Música ambiental">
+  <button class="musica-toggle" type="button" aria-expanded="true" aria-controls="musica-cuerpo"><span aria-hidden="true">&#9835;</span> Música del viaje <span class="musica-flecha" aria-hidden="true">&#9662;</span></button>
+  <div class="musica-cuerpo" id="musica-cuerpo">
+    <p>Pulsá play: la música sigue en todas las páginas.</p>
+    <iframe id="musica" src="https://www.youtube.com/embed/_loO9yVNt7A?enablejsapi=1" title="Música ambiental: canto griego antiguo de la Odisea" allow="autoplay; encrypted-media"></iframe>
+  </div>
 </aside>
 <script src="musica.js"></script>
 </body>
